@@ -1,2 +1,248 @@
-# Entra-Id-JML-Automation
-Entra ID Joiner Automation using Microsoft Graph PowerShell
+# Entra ID Joiner Automation | Microsoft Graph PowerShell
+
+![PowerShell](https://img.shields.io/badge/PowerShell-7-blue)
+![Microsoft Entra ID](https://img.shields.io/badge/Microsoft-Entra%20ID-0078D4)
+![Microsoft Graph](https://img.shields.io/badge/Microsoft%20Graph-PowerShell-5E5E5E)
+![Project](https://img.shields.io/badge/Project-IAM%20Automation-success)
+
+## 1. Project Overview
+
+This project demonstrates the automation of employee onboarding (Joiner provisioning) in Microsoft Entra ID using PowerShell and Microsoft Graph.
+
+The solution simulates an enterprise IAM onboarding process in which employee information is supplied through an HR dataset and processed to create user accounts in Microsoft Entra ID.
+
+The objective was to reduce manual account provisioning, improve consistency, prevent duplicate identities and maintain an auditable record of provisioning operations.
+
+This project was independently designed, implemented and tested in a personal Microsoft Entra ID lab environment.
+
+## 2. Business Scenario
+
+An organisation receives new employee information from its HR department.
+
+An Identity and Access Management (IAM) administrator is responsible for:
+
+- Creating employee accounts in Microsoft Entra ID.
+- Generating appropriate User Principal Names (UPNs).
+- Checking for duplicate identities.
+- Checking whether accounts already exist.
+- Populating employee attributes.
+- Generating temporary passwords.
+- Requiring password changes at next sign-in.
+- Recording provisioning outcomes.
+- Verifying the resulting accounts.
+
+This project automates the Joiner provisioning workflow using Microsoft Graph PowerShell.
+
+## 3. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Microsoft Entra ID | Cloud identity directory |
+| PowerShell 7 | Automation and scripting |
+| Microsoft Graph PowerShell SDK | Directory operations |
+| HR CSV dataset | Employee information source |
+| Visual Studio Code | Script development |
+| GitHub | Source control and documentation |
+
+## 4. Solution Architecture
+
+The Joiner workflow follows these stages:
+
+1. HR employee dataset.
+2. Import employee records into PowerShell.
+3. Generate proposed UPNs.
+4. Detect duplicate UPNs.
+5. Check existing Entra ID accounts.
+6. Validate required employee attributes.
+7. Generate temporary passwords.
+8. Prepare user provisioning parameters using a PowerShell hashtable.
+9. Create user accounts using `New-MgUser`.
+10. Record provisioning outcomes.
+11. Export provisioning results to CSV.
+
+## 5. Implementation Details
+
+### HR Data Processing
+
+Used a simulated HR dataset containing 10 employee records.
+
+Employee attributes included:
+
+- Employee ID
+- First name
+- Last name
+- Department
+- Job title
+- Manager
+- Location
+- Employment status
+- Start date
+
+### UPN Generation
+
+Generated proposed employee User Principal Names using PowerShell.
+
+The generated UPNs used the verified Microsoft Entra tenant domain.
+
+### Duplicate Detection
+
+Implemented duplicate detection using:
+
+- `Group-Object`
+- `Where-Object`
+
+This identified duplicate UPNs within the HR dataset before provisioning.
+
+### Existing Account Detection
+
+Used `Get-MgUser` to check whether an employee account already existed in Microsoft Entra ID.
+
+Existing accounts were identified and skipped rather than recreated.
+
+### Temporary Password Generation
+
+Developed a PowerShell function using .NET cryptographic random number generation.
+
+The generated temporary password was passed into a Microsoft Graph password profile with the requirement to change the password at the next sign-in.
+
+### Bulk User Provisioning
+
+Implemented bulk provisioning using:
+
+- `foreach` loops
+- PowerShell hashtables
+- `New-MgUser`
+- Microsoft Graph user properties
+- `try/catch` error handling
+- `PSCustomObject`
+
+### Provisioning Audit Reporting
+
+Created structured provisioning results using PowerShell custom objects.
+
+The results included:
+
+- User Principal Name
+- Employee ID
+- Provisioning outcome
+
+Exported the provisioning results using `Export-Csv` for subsequent review and audit evidence.
+
+## 6. Project Results
+
+The provisioning script reported the following results:
+
+| Metric | Result |
+|---|---:|
+| HR employee records | 10 |
+| Reported successful creations | 10 |
+| Reported provisioning failures | 0 |
+| Duplicate UPNs in HR dataset | 0 |
+| Reported existing accounts in initial check | 0 |
+
+The Microsoft Entra admin centre subsequently displayed the newly created employee accounts.
+
+The tenant user list increased from the original five accounts to fifteen accounts.
+
+**Note:** These figures represent the recorded provisioning and portal evidence. Independent verification of every account attribute and enabled state is a separate validation activity.
+
+## 7. Security Considerations
+
+The project incorporated several basic identity security controls:
+
+- Existing administrator accounts were not used as test identities.
+- Emergency access accounts were excluded from the test population.
+- Duplicate identity checks were performed before provisioning.
+- Temporary passwords were generated programmatically.
+- Password change at next sign-in was configured.
+- Provisioning outcomes were recorded.
+- Synthetic employee records were used.
+
+Microsoft Graph permissions must follow least-privilege principles. The permissions used in this lab should be reviewed and reduced before adapting the solution for production.
+
+Temporary passwords, access tokens, client secrets and other credentials must never be committed to source control.
+
+## 8. Screenshots and Evidence
+
+The evidence directory contains screenshots demonstrating:
+
+- Microsoft Graph connectivity.
+- HR employee dataset.
+- UPN generation.
+- Duplicate UPN validation.
+- Existing account checks.
+- Temporary password function.
+- Bulk provisioning execution.
+- Entra ID user creation.
+- Provisioning results.
+
+The results directory contains the exported provisioning CSV.
+
+## 9. Skills Demonstrated
+
+**PowerShell**
+- Variables and objects.
+- Arrays and hashtables.
+- `foreach` loops.
+- Conditional statements.
+- Functions.
+- `try/catch` error handling.
+- `PSCustomObject`.
+- CSV processing and reporting.
+
+**Microsoft Entra ID and IAM**
+- User lifecycle management.
+- Joiner provisioning.
+- User attribute management.
+- Identity validation.
+- Duplicate account detection.
+- Temporary password configuration.
+- Directory administration.
+
+**Microsoft Graph**
+- Graph PowerShell SDK.
+- `Get-MgUser`.
+- `New-MgUser`.
+- User property management.
+- Directory querying.
+
+**Engineering practices**
+- Input validation.
+- Error handling.
+- Provisioning reporting.
+- Evidence collection.
+- Testing and troubleshooting.
+- Technical documentation.
+
+## 10. Known Limitations and Future Improvements
+
+This project represents the Joiner stage of a broader Joiner-Mover-Leaver identity lifecycle solution.
+
+Planned improvements include:
+
+- Complete independent verification of all provisioned user attributes.
+- Automated account-enabled state verification.
+- More detailed audit logging and error classification.
+- Least-privilege Microsoft Graph permission configuration.
+- Manager assignment.
+- Group membership provisioning.
+- Improved temporary password delivery procedures.
+- Mover automation for employee department and job title changes.
+- Leaver automation for account disabling.
+- Automated reporting and remediation.
+
+## 11. Disclaimer
+
+This is an independently developed home-lab project using synthetic employee records.
+
+It was created for educational, practical and professional portfolio purposes.
+
+It has not been deployed in a production enterprise environment.
+
+---
+
+**Project:** 01 - Entra ID Joiner Automation
+
+**Focus:** Identity and Access Management | Microsoft Entra ID | PowerShell Automation
+
+**Next project:** Entra ID Authentication Methods and MFA Security Engineering.

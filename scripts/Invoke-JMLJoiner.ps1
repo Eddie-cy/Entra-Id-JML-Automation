@@ -1,4 +1,26 @@
-$ProvisionalResults = @()
+             
+function ed-temp-password {
+
+    $bytes = New-Object byte[] 24
+
+    $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+
+    try {
+        $rng.GetBytes($bytes)
+
+        $RandomNumber = [Convert]::ToBase64String($bytes)
+    }
+    finally {
+        $rng.Dispose()
+    }
+
+    return $RandomNumber
+}
+
+            
+            
+            
+            $ProvisionalResults = @()
 
                 foreach($employee in $Bulkusers){
                 

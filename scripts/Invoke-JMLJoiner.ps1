@@ -54,6 +54,11 @@ $ProvisionalResults = @()
                   Write-Host "user provisioning Failed: $upn" -ForegroundColor Red
                   Write-Host $_.Exception.Message}
 
+                  $provisionalResults +=[pscustomobject]@{
+                      upn =$upn
+                       employeeid = $employee.EmployeeId
+                      Results = "Failed"}}
+
                       $ProvisionalResults | Format-Table -AutoSize
                       
                       

@@ -227,7 +227,6 @@ Planned improvements include:
 - Manager assignment.
 - Group membership provisioning.
 - Improved temporary password delivery procedures.
-- Mover automation for employee department and job title changes.
 - Leaver automation for account disabling.
 - Automated reporting and remediation.
 
@@ -246,3 +245,40 @@ It has not been deployed in a production enterprise environment.
 **Focus:** Identity and Access Management | Microsoft Entra ID | PowerShell Automation
 
 **Next project:** Entra ID Authentication Methods and MFA Security Engineering.
+
+---
+
+# Project 02 — Entra ID Mover Automation
+
+**Technology:** Microsoft Entra ID | Microsoft Graph PowerShell | PowerShell
+
+Simulated an employee transfer from Finance to Security.
+
+**Employee:** Charlie Thompson (EMP0001)
+
+| Attribute | Before | After |
+|---|---|---|
+| Department | Finance | Security |
+| Job Title | Finance Analyst | Security Analyst |
+
+### Implementation
+
+- Retrieved the employee record from simulated HR data.
+- Preserved the original HR baseline.
+- Retrieved the existing Entra ID account.
+- Validated identity using EmployeeID.
+- Compared HR and Entra ID attributes.
+- Detected changes using PowerShell conditional logic.
+- Updated attributes using `Update-MgUser`.
+- Independently verified the final Entra ID values.
+- Created an audit report.
+
+### Evidence and Script
+
+[View Project 02 Evidence](./Project-02-Mover/Evidence/)
+
+[View Mover PowerShell Script](./Project-02-Mover/Scripts/Invoke-JMLMover.ps1)
+
+[View Project 02 README](./Project-02-Mover/README.md)
+
+**Scope:** Single-employee demonstration using synthetic HR data in a personal lab. Not a production deployment.

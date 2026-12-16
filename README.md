@@ -282,3 +282,32 @@ Simulated an employee transfer from Finance to Security.
 [View Project 02 README](./Project-02-Mover/README.md)
 
 **Scope:** Single-employee demonstration using synthetic HR data in a personal lab. Not a production deployment.
+
+
+---
+
+# Project 03 — Entra ID Password Reset & Microsoft Authenticator Registration
+
+**Technology:** Microsoft Entra ID | Microsoft Graph PowerShell | PowerShell | Microsoft Authenticator
+
+Demonstrated the password setup and secure first-time sign-in process for a new employee.
+
+**Employee:** Oscar (synthetic lab account)
+
+### Implementation
+
+- Generated a temporary password using PowerShell.
+- Configured a forced password change at first sign-in.
+- Completed the first-time user sign-in.
+- Configured Microsoft Authenticator authentication policy.
+- Configured the Authenticator registration campaign.
+- Registered Microsoft Authenticator for the test user.
+- Completed number matching and verified successful sign-in.
+- Tested the Self-Service Password Reset (SSPR) process.
+
+### Documentation and Evidence
+
+- [View Project 03 README](./Project-03-Password-Reset-Authenticator/README.md)
+- [View Project 03 Evidence](./Project-03-Password-Reset-Authenticator/Evidence/)
+
+**Scope:** Personal Microsoft Entra ID lab using synthetic test data. Not a production deployment.

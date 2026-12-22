@@ -333,3 +333,32 @@ Designed an initial Conditional Access security baseline focused on protecting p
 - [View Project 03 Evidence](./Project-03-Password-Reset-Authenticator/Evidence/)
 
 **Scope:** Personal Microsoft Entra ID lab using synthetic test data. Not a production deployment.
+
+
+
+
+
+
+
+---
+
+### Project 04.1 — Blocking Legacy Authentication
+
+**Technology:** Microsoft Entra ID | Conditional Access | Sign-in Logs
+
+This exercise focused on blocking older authentication methods to help protect company accounts and cloud resources.
+
+**What I configured:**
+- Targeted all cloud resources.
+- Selected Exchange ActiveSync clients.
+- Selected Other clients.
+- Configured the Block access grant control.
+- Reviewed the policy configuration and available sign-in activity.
+
+**Testing:** The policy was configured in Report-only mode. No matching legacy authentication activity was found in the sign-in results reviewed. A live blocked legacy sign-in was not demonstrated.
+
+**Status:** Policy configuration documented. Further validation and controlled enforcement remain part of the wider project.
+
+[View Project 04.1 README](./Project-04.1-Block-Legacy-Authentication/README.md)
+
+[View Project 04.1 Evidence](./Project-04.1-Block-Legacy-Authentication/Evidence/)

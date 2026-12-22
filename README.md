@@ -307,6 +307,28 @@ Demonstrated the password setup and secure first-time sign-in process for a new 
 
 ### Documentation and Evidence
 
+
+
+
+
+
+## Project 04 — Microsoft Entra Conditional Access Security Baseline
+
+Designed an initial Conditional Access security baseline focused on protecting privileged administrator accounts.
+
+**Technologies:** Microsoft Entra ID | Conditional Access | MFA | Authentication Strengths
+
+**Implemented:**
+- Global Administrator role targeting.
+- All cloud resources targeting.
+- MFA grant control.
+- Report-only policy evaluation.
+- - Reviewed Conditional Access Report-only evaluation results..
+
+**Status:** Initial administrative MFA policy documented and evaluated in Report-only mode. Additional policy areas are planned.
+
+[View Project 04](./Project-04-Conditional-Access-Security-Baseline/)
+
 - [View Project 03 README](./Project-03-Password-Reset-Authenticator/README.md)
 - [View Project 03 Evidence](./Project-03-Password-Reset-Authenticator/Evidence/)
 

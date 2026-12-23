@@ -362,3 +362,29 @@ This exercise focused on blocking older authentication methods to help protect c
 [View Project 04.1 README](./Project-04.1-Block-Legacy-Authentication/README.md)
 
 [View Project 04.1 Evidence](./Project-04.1-Block-Legacy-Authentication/Evidence/)
+
+
+
+
+---
+
+### Project 04.2 — Blocking Access from Outside the UK
+
+**Technology:** Microsoft Entra ID | Conditional Access | Named Locations | NordVPN
+
+Created and tested a location-based Conditional Access policy using a UK named location and a German VPN connection.
+
+**What I demonstrated:**
+- Targeted a test user.
+- Excluded the approved UK location.
+- Evaluated a German VPN sign-in in Report-only mode.
+- Enabled the policy and tested enforcement.
+- Verified the actual access denial in Entra sign-in logs.
+
+**Result:** The UK sign-in was not blocked by this policy. The German VPN sign-in to Azure Resource Manager was successfully blocked by Conditional Access.
+
+[View Project 04.2 README](./Project-04.2-Block-Non-UK-Access/README.md)
+
+[View Project 04.2 Evidence](./Project-04.2-Block-Non-UK-Access/Evidence/)
+
+

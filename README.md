@@ -388,3 +388,28 @@ Created and tested a location-based Conditional Access policy using a UK named l
 [View Project 04.2 Evidence](./Project-04.2-Block-Non-UK-Access/Evidence/)
 
 
+
+
+
+
+---
+
+### Project 04.3 – Phishing-Resistant MFA with FIDO2 Passkeys
+
+**Technology:** Microsoft Entra ID | FIDO2 | Passkeys | Microsoft Authenticator | Temporary Access Pass | Conditional Access
+
+Worked through passkey registration and configured Conditional Access to require phishing-resistant MFA for a selected pilot group.
+
+**What I demonstrated:**
+- Created a dedicated FIDO authentication group.
+- Used Temporary Access Pass to onboard a test user.
+- Registered Microsoft Authenticator and a device-bound passkey.
+- Created a Conditional Access policy requiring Phishing-resistant MFA.
+- Enabled the policy and tested Charlie's sign-in.
+- Reviewed the Conditional Access evaluation and sign-in results.
+
+**Result:** Charlie matched the enabled Conditional Access policy when accessing Azure Resource Manager. The sign-in succeeded and the grant controls were satisfied.
+
+**Note:** Phishing-resistant MFA is an authentication strength, not a FIDO2-only requirement. Other qualifying phishing-resistant methods may also satisfy the policy.
+
+[View Project 04.3 README](./Project-04.3-Phishing-Resistant-MFA-Pilot/README.md) | [View Evidence](./Project-04.3-Phishing-Resistant-MFA-Pilot/Evidence/)

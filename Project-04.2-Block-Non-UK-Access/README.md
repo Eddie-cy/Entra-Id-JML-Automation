@@ -133,17 +133,22 @@ The policy targeted all resources, but this exercise did not independently test 
 
 This was not a production deployment.
 
+
 ## Evidence
 
-The Evidence folder contains screenshots covering:
+The Evidence folder contains 11 screenshots showing the policy setup and testing process:
 
-1. New Conditional Access policy and Oscar targeting.
-2. Network inclusion settings.
-3. UK named location exclusion.
-4. UK sign-in evaluation.
-5. German VPN Report-only evaluation.
-6. Microsoft access-denied screen.
-7. Final enforced Conditional Access evaluation.
+1. Created the UK named location.
+2. Selected Oscar as the test user.
+3. Excluded the UK named location.
+4. Created the Conditional Access policy.
+5. Verified that a normal UK sign-in was not blocked.
+6. Connected NordVPN to a German server.
+7. Repeated Oscar's sign-in attempt.
+8. Reviewed the additional MFA requirement.
+9. Checked the Report-only result for the German VPN sign-in.
+10. Captured Oscar's access-denied message.
+11. Verified the final Conditional Access block in Entra sign-in logs.
 
 ## Microsoft Documentation
 

@@ -413,3 +413,28 @@ Worked through passkey registration and configured Conditional Access to require
 **Note:** Phishing-resistant MFA is an authentication strength, not a FIDO2-only requirement. Other qualifying phishing-resistant methods may also satisfy the policy.
 
 [View Project 04.3 README](./Project-04.3-Phishing-Resistant-MFA-Pilot/README.md) | [View Evidence](./Project-04.3-Phishing-Resistant-MFA-Pilot/Evidence/)
+
+
+
+
+---
+
+### Project 05.1 – Azure RBAC: Storage Access for Florence
+
+**Technology:** Microsoft Azure | Microsoft Entra ID | Azure RBAC | Blob Storage | Security Groups
+
+Built and tested a group-based access model for a storage operations user.
+
+**What I demonstrated:**
+- Created a dedicated security group for storage operators.
+- Assigned Reader at resource-group scope.
+- Created a private Azure Blob container.
+- Assigned Storage Blob Data Contributor at container scope.
+- Used Microsoft Entra authentication instead of storage account keys.
+- Tested upload, download and delete permissions using Florence's account.
+
+**Result:** Florence could view the Azure resources and successfully upload, download and delete documents inside the assigned Blob container.
+
+**What I learned:** Azure resource visibility and Blob data access are separate permissions. Role scope matters when applying least privilege.
+
+[View Project 05.1 README](./Project-05.1-Florence-Storage-Blob-RBAC/README.md) | [View Evidence](./Project-05.1-Florence-Storage-Blob-RBAC/Evidence/)

@@ -435,6 +435,33 @@ Built and tested a group-based access model for a storage operations user.
 
 **Result:** Florence could view the Azure resources and successfully upload, download and delete documents inside the assigned Blob container.
 
+
+
+
+
+
+---
+
+### Project 05.2 – Azure RBAC: Reader Access and Restrictions for Charlie
+
+**Technology:** Microsoft Azure | Microsoft Entra ID | Azure RBAC | Blob Storage | Security Groups
+
+Built and tested a read-only access model for a support analyst using Microsoft Entra security groups.
+
+**What I demonstrated:**
+- Created a dedicated Reader security group for Charlie.
+- Assigned Reader at resource-group scope.
+- Tested storage account visibility using Charlie's account.
+- Tested Blob data access using Microsoft Entra authentication.
+- Tested an unauthorised Blob upload.
+- Tested container creation restrictions.
+
+**Result:** Charlie could view the storage account and its configuration but was denied access to list Blob data, upload files and create new containers.
+
+**What I learned:** Reader permissions provide visibility into Azure resources but do not automatically grant Blob data access or permission to modify infrastructure.
+
+[View Project 05.2 README](./Project-05.2-Charlie-Azure-RBAC-Reader-Restrictions/README.md) | [View Evidence](./Project-05.2-Charlie-Azure-RBAC-Reader-Restrictions/Evidence/)
+
 **What I learned:** Azure resource visibility and Blob data access are separate permissions. Role scope matters when applying least privilege.
 
 [View Project 05.1 README](./Project-05.1-Florence-Storage-Blob-RBAC/README.md) | [View Evidence](./Project-05.1-Florence-Storage-Blob-RBAC/Evidence/)

@@ -465,3 +465,25 @@ Built and tested a read-only access model for a support analyst using Microsoft 
 **What I learned:** Azure resource visibility and Blob data access are separate permissions. Role scope matters when applying least privilege.
 
 [View Project 05.1 README](./Project-05.1-Florence-Storage-Blob-RBAC/README.md) | [View Evidence](./Project-05.1-Florence-Storage-Blob-RBAC/Evidence/)
+
+
+
+
+
+
+### Project 05.3 – Microsoft Entra ID PIM: Group-Based Privileged Access
+
+**Status:** Completed
+
+Implemented group-based Privileged Identity Management using Microsoft Entra ID P2.
+
+**What I demonstrated:**
+- Role-assignable security group configuration.
+- Group-based eligible User Administrator assignment.
+- MFA and activation justification requirements.
+- Approval-controlled privileged access.
+- Just-in-Time role activation and verification.
+
+**Evidence:** Includes implementation screenshots, activation settings, approval workflow and architecture documentation.
+
+[View Project 05.3 – Entra ID PIM](./Project-05.3-Entra-ID-PIM-Group-Based-Privileged-Access/README.md)
